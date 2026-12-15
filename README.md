@@ -1,6 +1,18 @@
-﻿# 瓜分一夏 · Melon Slash 🍉
+# 小小游乐园
 
-[在线游玩](https://swartzmss.github.io/melon-slash/)
+[打开游戏大厅](https://swartzmss.github.io/melon-slash/)
+
+## 数苹果 🍎
+
+[开始数苹果](https://swartzmss.github.io/melon-slash/apples/)
+
+从 1 个苹果数到 10 个。点一下苹果听普通话数字，点过的苹果会留下编号。再点一次可以重听，不会重复计数。数完从三个数字中选出答案，答对收集一颗星。没有倒计时，答错可以继续试。
+
+点上方的「有几个苹果？」听提示，右上角可以关闭语音。语音文件由 Windows 本机中文语音合成，随游戏一起加载。
+
+## 瓜分一夏 · Melon Slash 🍉
+
+[在线游玩](https://swartzmss.github.io/melon-slash/melon/)
 
 首页可选择简单、普通或困难，浏览器会记住上次选择。默认简单模式的西瓜直径比普通模式大 45%，飞行更慢，前 10 秒没有炸弹。普通模式沿用原版节奏，困难模式的西瓜更小、速度更快。
 
@@ -8,6 +20,12 @@
 
 - 右上角可切换音效和暂停。按 Esc 暂停或继续，切换窗口会自动暂停。
 - 点击首页奖杯查看当前难度在本机的前五名，旧版成绩保留在普通榜。记录只保存在本地。
-- 下载 index.html 后用浏览器打开即可离线玩，无需安装依赖。
+- 下载 melon/index.html 后用浏览器打开即可离线玩，无需安装依赖。
 
 画面使用 SVG 和 Canvas 2D，音效由 Web Audio 实时合成。GitHub Pages 从 main 分支根目录发布。
+
+## 运行与扩展
+
+下载仓库并解压，打开根目录的 index.html 即可离线游玩。也可以在根目录运行 python -m http.server 8000 进行本地预览。
+
+每个游戏有自己的目录和 index.html。新增游戏时，在根目录的 index.html 增加入口，在游戏内用 ../index.html 返回大厅。共享的草地背景和样式放在 meadow.svg 和 garden.css 中。无需安装前端依赖。

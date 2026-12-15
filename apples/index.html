@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数苹果 · 小小游乐园</title><link rel="icon" href="apple.svg"><link rel="stylesheet" href="../garden.css">
+<style>
+body{display:flex;align-items:center;flex-direction:column;--vh:1vh;--vh:1dvh;min-height:100vh;min-height:100dvh}
+header{display:flex;align-items:center;justify-content:space-between;width:min(94%,1100px);padding-top:max(12px,env(safe-area-inset-top));height:calc(var(--vh)*10);min-height:62px}
+header .pill{padding:0;width:48px;height:48px}
+header svg,#ask svg{width:26px;height:26px;fill:currentColor}
+#track{display:flex;gap:clamp(3px,1vw,12px);align-items:center}
+#track span{width:clamp(13px,4vw,30px);aspect-ratio:1;border:2px solid;border-radius:50%;background:#fffdf1}
+#track .now{outline:3px solid white;background:#ffbd43;transform:scale(1.13)}
+#track .done{background:#ffe03b;clip-path:polygon(50% 0,65% 32%,100% 39%,75% 64%,81% 100%,50% 82%,17% 100%,25% 64%,0 39%,35% 32%);border:0;box-shadow:inset 0 0 0 6px #ffae22}
+#ask{font-size:clamp(19px,3.4vmin,34px);gap:10px;min-height:50px;padding:8px 22px;margin-top:calc(var(--vh)*1.5);z-index:1}
+#ask svg{color:#006f83}
+#tree{position:relative;width:min(97vw,calc(var(--vh)*94),900px);height:calc(var(--vh)*59);min-height:305px;display:grid;place-items:center}
+#tree>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#fruit{width:87%;height:72%;margin-bottom:0;position:absolute;top:8%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5%;container-type:size}
+.row{display:flex;justify-content:center;align-items:center;gap:1.6cqw;width:100%;height:var(--row)}
+.apple{position:relative;width:min(var(--size),calc(var(--tall)*.92));aspect-ratio:120/130;flex:none;background:url(apple.svg) center/contain no-repeat;filter:drop-shadow(0 4px 0 #22613155);container-type:inline-size;animation:bloom .28s ease-out both}
+.apple span{position:absolute;display:grid;place-items:center;inset:30% 5% 8%;font:1000 49cqw/1 Arial;color:white;paint-order:stroke;-webkit-text-stroke:5cqw #81292b;text-shadow:0 3px #81292b}
+.apple[data-count]{filter:drop-shadow(0 0 4px #fff9a4)}
+.apple[data-count] span{animation:bloom .28s}
+.apple[data-count="10"] span{font-size:40cqw}
+@keyframes bloom{from{scale:.6;opacity:.2}70%{scale:1.06}to{scale:1;opacity:1}}
+@keyframes wobble{25%{translate:-6px}75%{translate:6px}}
+#choices{display:flex;gap:clamp(14px,4vw,44px);justify-content:center}
+.choice{width:clamp(70px,min(22vw,13vh),122px);aspect-ratio:1.12;background:#fffbe8;border:4px solid;border-radius:28%;box-shadow:0 6px,inset 0 -7px #ffe099;font:1000 clamp(42px,min(13vw,8vh),72px)/1 Arial}
+.choice.miss{animation:wobble .23s 2;background:#ffe0ae}
+.choice.win{background:#ffdd3c;transform:scale(1.1)}
+#hint{margin:calc(var(--vh)*2) 0 10px;font-size:clamp(15px,2.4vh,22px);paint-order:stroke;-webkit-text-stroke:4px #faffdd;min-height:1.5em}
+#next{background:#ffdc39;font-size:clamp(23px,4vh,36px);padding:12px 38px;align-self:center}
+#bottom{display:grid;place-items:center;min-height:clamp(74px,12vh,114px)}
+#finish{position:fixed;inset:0;display:grid;place-items:center;background:#14384280;z-index:5}
+article{background:#fffce7;border:4px solid;border-radius:34px;box-shadow:0 7px;padding:26px 18px;display:grid;text-align:center;gap:18px;width:min(92%,420px)}
+article h1,article p{margin:0}article button{background:#ffdf47!important;font-size:23px}
+#medals{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+#medals span{background:url(apple.svg) center/contain no-repeat;aspect-ratio:120/130;display:grid;place-items:center;color:white;padding-top:24%;font:bold 24px Arial}
+@media(max-height:610px) and (orientation:portrait){#tree{min-height:260px;height:52vh}#ask{margin-top:6px}#hint{margin-top:10px}}
+@media(max-height:560px) and (orientation:landscape){
+header{height:52px;min-height:52px;padding-top:4px}
+header .pill{width:40px;min-height:40px;height:40px}
+#tree{position:absolute;width:58vw;height:calc(100dvh - 56px);min-height:244px;top:53px;left:1vw}
+#bottom,#ask,#hint{position:absolute;left:60%;width:39%;text-align:center}
+#ask{top:21%;font-size:clamp(15px,2.7vw,22px);padding:6px;gap:4px}
+#bottom{top:46%}#hint{top:73%;font-size:14px}
+.choice{width:min(11vw,20vh);font-size:10vh;border-width:3px}#choices{gap:1.5vw}
+article{gap:8px;padding:12px}#medals{max-width:235px;margin:auto;width:100%}#medals span{font-size:17px}
+}
+</style>
+<body><div class="sun"></div><div class="cloud"></div><div class="cloud right"></div><div class="flower"></div><div class="flower last"></div>
+<header>
+<a class="pill" aria-label="游戏大厅" href="../index.html"><svg viewBox="0 0 24 24"><path d="M1 11L12 1L23 11V13H21V22H14V15H10V22H3V13H1Z"/></svg></a>
+<div id="track" role="progressbar" aria-label="已完成" aria-valuemin="0" aria-valuemax="10"></div>
+<button class="pill" id="sound" aria-label="语音" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M2 8H7L14 2V22L7 16H2Z"/><path id="waves" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4" d="M17 8Q21 12 17 16M20 5Q26 12 20 19"/></svg></button>
+</header>
+<button class="pill" id="ask" aria-label="听题目"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"/><path fill="white" d="M9 6L18 12L9 18Z"/></svg><span>有几个苹果？</span></button>
+<div id="tree">
+<svg viewBox="0 0 720 500" preserveAspectRatio="none" aria-hidden="true">
+<ellipse cx="360" cy="468" rx="190" ry="20" fill="#458936" opacity=".32"/>
+<path d="M278 464Q325 410 302 318H416Q392 422 445 464Q380 480 278 464Z" fill="#ac6435" stroke="#603a2a" stroke-width="7"/>
+<path d="M328 392Q337 427 317 451M383 421L389 455" fill="none" stroke="#e89951" stroke-width="11" stroke-linecap="round"/>
+<path d="M120 405C23 408 -9 313 40 253Q-12 125 99 107Q125 5 254 39Q360 -20 469 38Q589 8 622 110Q723 115 683 249C739 322 680 415 597 399Q530 455 442 405Q360 453 269 407Q178 454 120 405Z" fill="#379d50" stroke="#216344" stroke-width="8"/>
+<path d="M126 365C29 368 17 296 49 255Q-3 132 109 115Q137 13 256 46Q355 -10 469 46Q585 14 615 119Q714 124 670 247C711 323 661 375 580 365Q531 421 442 368Q360 412 269 370Q178 416 126 365Z" fill="#68c850"/>
+<path d="M46 226Q25 143 123 128Q153 31 263 62Q365 7 467 62Q570 26 604 131Q672 126 680 187Q633 142 586 158Q558 74 462 94Q365 47 267 93Q176 69 145 155Q84 151 46 226" fill="#a0e355"/>
+<g fill="#3ead46"><ellipse cx="89" cy="289" rx="24" ry="10" transform="rotate(32 89 289)"/><ellipse cx="626" cy="299" rx="27" ry="11" transform="rotate(-32 626 299)"/><ellipse cx="240" cy="357" rx="20" ry="8"/><ellipse cx="491" cy="105" rx="22" ry="10"/></g>
+</svg><div id="fruit"></div></div>
+<div id="bottom"><div id="choices"></div><button id="next" class="pill" hidden>下一题 →</button></div>
+<p id="hint" aria-live="polite">点一点苹果，数一数</p>
+<div id="finish" hidden role="dialog" aria-modal="true" aria-label="完成"><article><h1>十颗星，集齐啦！</h1><div id="medals"></div><p>从 1 到 10，你都会数啦！</p><button class="pill" id="again">再玩一次</button><a href="../index.html" class="pill">回到游戏大厅</a></article></div>
+<script src="count.js"></script></body></html>
