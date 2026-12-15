@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="zh-CN"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <link rel="icon" href="data:,"><title>瓜分一夏 · Melon Slash</title>
@@ -32,6 +32,14 @@ h2{margin:0;font-size:30px}
 #lives{color:#ff4c60;letter-spacing:3px;font-size:26px;-webkit-text-stroke:1.5px #12384c}
 @media(max-width:540px),(max-height:560px){button{height:42px;padding:0 12px}.round{width:42px}nav{gap:7px}#best{font-size:17px}#lives{font-size:20px}#score{font-size:28px}#home{padding-top:8vh}}
 @media(max-height:500px){#home{padding-top:0}#hero{width:60vh}.tip{margin-top:12px}.play{height:44px;width:190px;font-size:19px}.panel{gap:10px;padding:14px}#details{line-height:1.45}}
+#levels{display:flex;width:min(80vw,43vh,368px);min-width:230px;background:#fffdec;border:3px solid;border-radius:40px;padding:3px;box-shadow:0 3px;margin:0 0 clamp(14px,2.5vh,24px);flex-shrink:0}
+#levels button{flex:1;height:clamp(34px,4.8vh,45px);border:0;box-shadow:none;padding:0;background:none;font-size:clamp(15px,2.1vh,19px)}
+#levels button[aria-pressed=true]{background:#12384c;color:#fffce0}
+#levels button:hover{transform:none;text-decoration:underline}
+#hero{width:min(100vw,65vh,720px)}
+#logo{width:min(85vw,57vh,620px)}
+@media(max-height:600px){#home{padding-top:2vh}#hero{width:54vh}#logo{width:48vh}.tip{margin-top:10px}}
+@media(max-height:430px){.tip{display:none}#hero{width:45vh}#levels{margin-bottom:12px}}
 </style>
 <main>
 <svg class="scene" viewBox="0 0 1400 800" preserveAspectRatio="none">
@@ -92,6 +100,9 @@ h2{margin:0;font-size:30px}
 <path fill="white" d="M84 270Q141 275 331 202Q469 150 546 83Q486 162 322 222Q139 287 84 270"/>
 <path fill="white" d="M116 285Q236 267 328 229Q224 281 116 285"/>
 </svg>
+<div id="levels" role="group" aria-label="游戏难度">
+<button data-mode="easy">简单</button><button data-mode="normal">普通</button><button data-mode="hard">困难</button>
+</div>
 <button class="play" id="start"><svg viewBox="0 0 24 24"><path d="M4 4Q4 0 8 2L22 10Q25 12 22 14L8 22Q4 24 4 20Z"/></svg>开始游戏</button>
 <p class="tip">滑动切西瓜 · 小心炸弹</p>
 </section>
@@ -156,7 +167,27 @@ function resize(){
  scenery();draw()
 }
 let ranks=[],enabled=true,ac
-try{ranks=JSON.parse(localStorage.melonRanks||'[]');enabled=localStorage.melonSound!=='off'}catch{}
+const settings={
+ easy:{name:'简单',size:1.45,gravity:.62,interval:1.35,bombs:.4,ramp:95,key:'melonRanksEasy',tip:'大西瓜 · 慢速 · 炸弹少'},
+ normal:{name:'普通',size:1,gravity:1,interval:1,bombs:1,ramp:65,key:'melonRanks',tip:'滑动切西瓜 · 小心炸弹'},
+ hard:{name:'困难',size:.9,gravity:1.25,interval:.85,bombs:1.35,ramp:45,key:'melonRanksHard',tip:'小西瓜 · 快速 · 炸弹多'}
+}
+let difficulty,rule
+function selectMode(id){
+ difficulty=id;rule=settings[id]
+ ranks=[]
+ try{
+  ranks=JSON.parse(localStorage.getItem(rule.key)||'[]')
+  localStorage.melonDifficulty=id
+ }catch{}
+ for(const b of $('levels').children)b.setAttribute('aria-pressed',b.dataset.mode===id)
+ document.querySelector('.tip').textContent=rule.tip
+ $('record').textContent=ranks[0]?.score||0
+}
+for(const b of $('levels').children)b.onclick=()=>selectMode(b.dataset.mode)
+let saved='easy'
+try{saved=localStorage.melonDifficulty;enabled=localStorage.melonSound!=='off'}catch{}
+selectMode(Object.hasOwn(settings,saved)?saved:'easy')
 function audioIcon(){
  $('waves').setAttribute('d',enabled?'M17 8Q21 12 17 16M20 5Q26 12 20 19':'M17 9L23 15M17 15L23 9')
  $('sound').setAttribute('aria-pressed',enabled)
@@ -196,18 +227,18 @@ function home(){mode='home';hp=3;points=0;screen(true)}
 function pauseGame(){
  if(mode!=='playing')return
  mode='paused';finger=null;trail=[]
- panel('休息一下','当前得分 '+points+'　最高连击 '+peak,'继续游戏',resume)
+ panel('休息一下',rule.name+'模式 · 得分 '+points+'　最高连击 '+peak,'继续游戏',resume)
 }
 function resume(){closePanel();mode='playing';previous=performance.now()}
 function over(){
  mode='over';finger=null
  const best=points>(ranks[0]?.score||0)
  ranks.unshift({score:points,combo:peak});ranks.sort((a,b)=>b.score-a.score);ranks.length=Math.min(5,ranks.length)
- try{localStorage.melonRanks=JSON.stringify(ranks)}catch{}
- hud();panel(best?'刷新纪录！':'本局结束','<strong>'+points+' 分</strong>最高连击 '+peak+'　·　坚持 '+Math.floor(elapsed)+' 秒','再来一局',start)
+ try{localStorage.setItem(rule.key,JSON.stringify(ranks))}catch{}
+ hud();panel(best?'刷新纪录！':'本局结束',rule.name+'模式<strong>'+points+' 分</strong>最高连击 '+peak+'　·　坚持 '+Math.floor(elapsed)+' 秒','再来一局',start)
 }
 $('start').onclick=start;$('pause').onclick=pauseGame;$('back').onclick=home
-$('best').onclick=()=>panel('本机排行榜',ranks.length?ranks.map((r,i)=>'<div><span>第 '+(i+1)+' 名</span><b>'+Number(r.score)+' 分</b><span>'+Number(r.combo)+' 连击</span></div>').join(''):'还没有成绩，来切第一个瓜吧！','返回',closePanel,false)
+$('best').onclick=()=>panel(rule.name+' · 本机排行榜',ranks.length?ranks.map((r,i)=>'<div><span>第 '+(i+1)+' 名</span><b>'+Number(r.score)+' 分</b><span>'+Number(r.combo)+' 连击</span></div>').join(''):'还没有成绩，来切第一个瓜吧！','返回',closePanel,false)
 $('help').onclick=()=>panel('怎么玩','按住鼠标拖动，或用手指滑动<br>每个西瓜 10 分，0.65 秒内连切<br>每连一瓜多得 5 分，最高 50 分<br>漏掉西瓜或切中炸弹，扣一颗心<br>三颗心用完，本局结束','知道了',closePanel,false)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseGame()})
 window.onblur=pauseGame
@@ -217,15 +248,17 @@ window.onkeydown=e=>{
  }
 }
 function spawn(){
- const level=Math.min(1,elapsed/65),count=elapsed<3?1:1+Math.floor(rand(0,1.7+level*1.8))
- const bomb=elapsed>5&&Math.random()<.24+.32*level, n=count+Number(bomb),slot=bomb?Math.floor(rand(0,n)):-1
+ const level=Math.min(1,elapsed/rule.ramp),easy=difficulty==='easy'
+ const count=elapsed<3?1:1+Math.floor(rand(0,easy?1.2+level*.8:1.7+level*1.8))
+ const bomb=elapsed>(easy?10:5)&&Math.random()<(.24+.32*level)*rule.bombs, n=count+Number(bomb),slot=bomb?Math.floor(rand(0,n)):-1
  const width=Math.min(W,H*1.45),center=rand(width/2,W-width/2)
  for(let i=0;i<n;i++){
- const r=rand(41,51)*u,x=center+width*((i+rand(.28,.72))/n-.5)*.84
- const height=rand(.54,.81)*H+r,g=H*(1.86+level*.74)
- items.push({x,y:H+r,r,vx:(W/2-x)*.18+rand(-.12,.12)*width,vy:-Math.sqrt(2*g*height),g,a:rand(-1,1),spin:rand(-2,2),bomb:i===slot})
+ const r=rand(41,51)*u*(i===slot?1:rule.size)
+ const x=easy&&n>1?center+width*((i+.5)/n-.5):center+width*((i+rand(.28,.72))/n-.5)*.84
+ const height=rand(.54,.81)*H+r,g=H*(1.86+level*.74)*rule.gravity
+ items.push({x,y:H+r,r,vx:easy&&n>1?rand(-.018,.018)*width:(W/2-x)*.18+rand(-.12,.12)*width,vy:-Math.sqrt(2*g*height),g,a:rand(-1,1),spin:rand(-2,2),bomb:i===slot})
  }
- delay=rand(1.02,1.41)-level*.48
+ delay=(rand(1.02,1.41)-level*.48)*rule.interval
 }
 function lose(x,y,bomb){
  hp--;streak=0;shake=bomb?13:5;tone(bomb?150:270,40,.34,'triangle',.28)
@@ -350,5 +383,3 @@ function frame(now){
 }
 window.onresize=resize;home();resize();audioIcon();requestAnimationFrame(frame)
 </script></html>
-
-
