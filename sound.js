@@ -28,7 +28,7 @@ const gardenAudio=(()=>{
    if(id!==serial)return
    stop()
    if(failed)failed()
-   else notice('声音未能播放，请再点一下试听或重新开启声音')
+   else notice('声音未能播放，请重新开启游戏声音')
   }
   media.onended=()=>{if(id===serial){clearTimeout(watch);ended?.()}}
   try{
