@@ -20,10 +20,10 @@ button[aria-pressed=true]{color:white;background:var(--ink)}
 @media(max-height:550px) and (orientation:landscape){body{display:grid;grid-template-columns:40% 60%;grid-template-rows:50px 1fr 1fr 1fr;gap:0;justify-items:center}header{grid-column:1/3}#board{grid-column:2;grid-row:2/5;width:min(55vw,calc((100dvh - 82px)*var(--ratio)));min-width:180px}#levels button{padding:7px 10px;font-size:14px}#stats{flex-direction:column;text-align:center;width:auto;line-height:1.6}#message{max-width:90%}}
 </style>
 <body><div class="sun"></div><div class="cloud"></div><div class="cloud right"></div>
-<header><a class="pill" href="../index.html">‹ 大厅</a><h1>记忆翻翻乐</h1><button class="pill yellow" id="reset">重新开始</button></header>
+<header><a class="pill" href="../index.html">‹ 大厅</a><h1>记忆翻翻乐</h1><div class="actions"><button class="pill speaker" aria-label="音效" id="sound"></button><button class="pill yellow" id="reset">重新开始</button></div></header>
 <div id="levels" role="group" aria-label="难度"><button>简单</button><button>普通</button><button>困难</button></div>
 <div id="stats" class="pill"><span id="pairs"></span><span id="flips"></span><span id="time"></span></div>
 <div id="board"></div>
 <p id="message" role="status"></p>
 <dialog id="result" aria-label="通关成绩"><h2>全部配对啦！</h2><p></p><button class="pill yellow">再玩一次</button> <a class="pill" href="../index.html">回到大厅</a></dialog>
-<script src="../friends.js"></script><script src="memory.js"></script></body></html>
+<script src="../sound.js"></script><script src="../friends.js"></script><script src="memory.js?v=2"></script></body></html>

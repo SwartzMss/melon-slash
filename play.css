@@ -13,3 +13,9 @@ dialog .pill{margin:6px 0}
 dialog p{line-height:1.7}
 @media(max-width:550px),(max-height:550px){.pill{padding:5px 11px;min-height:40px;border-width:2.5px}header{gap:2px}body{gap:12px}}
 @media(max-height:480px){body{padding:6px 0;gap:8px}dialog{padding:12px}dialog p{margin:8px}}
+
+.actions{display:flex;align-items:center;gap:8px}
+.speaker{width:46px;padding:0}
+.speaker svg{width:23px;height:23px}
+@media(max-width:550px){.speaker{width:40px}}
+@media(max-width:380px){header h1{font-size:20px}header .pill{padding:4px 7px;font-size:13px}.actions{gap:4px}}

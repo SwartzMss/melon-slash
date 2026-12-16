@@ -1,4 +1,5 @@
 const $=id=>document.getElementById(id)
+gardenAudio.toggle($('sound'))
 const pictures=[...document.querySelectorAll('.picture')]
 let index,scene,found,hinted,finished,delay
 function message(text){
@@ -6,7 +7,7 @@ function message(text){
  $('progress').textContent='已找到 '+found.size+'/'+scene.changes.length+' 处'
 }
 function start(i){
- clearTimeout(delay)
+ gardenAudio.stop();clearTimeout(delay)
  $('panel').close()
  index=i;scene=scenes[i];found=new Set();hinted=-1;finished=false
  $('stage').textContent='第 '+(index+1)+' 关 · '+scene.name
@@ -40,6 +41,7 @@ function choose(event){
  const p=new DOMPoint(event.clientX,event.clientY).matrixTransform(svg.getScreenCTM().inverse())
  const id=scene.changes.findIndex(([x,y,r])=>Math.hypot(p.x-x,p.y-y)<=r+6)
  if(id<0){
+  gardenAudio.cue('miss')
   const miss=draw(svg,p.x,p.y,'miss','<path d="M-12 -12L12 12M-12 12L12 -12"/>')
   setTimeout(()=>miss.remove(),550)
   message('这里一样哦，再看看别的地方')
@@ -47,6 +49,7 @@ function choose(event){
  }
  if(found.has(id)){message('这里已经找到啦！');return}
  found.add(id)
+ gardenAudio.cue(found.size===scene.changes.length?'win':'pair')
  if(id===hinted)clearHints()
  mark(id,'mark')
  message('找到了！还剩 '+(scene.changes.length-found.size)+' 处')
@@ -70,6 +73,7 @@ $('pause').onclick=()=>panel(false)
 $('retry').onclick=()=>start(index)
 $('hint').onclick=()=>{
  if(finished)return
+ gardenAudio.cue('hint')
  clearHints()
  do{hinted=(hinted+1)%scene.changes.length}while(found.has(hinted))
  mark(hinted,'hint')

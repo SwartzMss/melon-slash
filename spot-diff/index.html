@@ -17,9 +17,9 @@ svg{width:100%;height:auto;display:block}
 @media(max-height:550px) and (orientation:landscape){#pictures{width:min(96vw,calc((100dvh - 155px)*2.86));min-width:470px}.tools{font-size:15px}#message{font-size:14px}}
 </style>
 <body><div class="sun"></div><div class="cloud"></div><div class="cloud right"></div>
-<header><a class="pill" href="../index.html">‹ 大厅</a><h1>大家来找茬</h1><button class="pill" id="pause">暂停</button></header>
+<header><a class="pill" href="../index.html">‹ 大厅</a><h1>大家来找茬</h1><div class="actions"><button class="pill speaker" aria-label="音效" id="sound"></button><button class="pill" id="pause">暂停</button></div></header>
 <div class="tools"><span id="stage"></span><span id="progress"></span><button class="pill yellow" id="hint">提示</button></div>
 <div id="pictures"><div class="picture"></div><div class="picture"></div></div>
 <p id="message" role="status"></p>
 <dialog id="panel" aria-labelledby="title"><h2 id="title"></h2><p id="summary"></p><button class="pill yellow" id="go"></button> <button class="pill" id="retry">重新挑战</button><br><a class="pill" href="../index.html">回到大厅</a></dialog>
-<script src="../friends.js"></script><script src="scenes.js"></script><script src="spot.js"></script></body></html>
+<script src="../sound.js"></script><script src="../friends.js"></script><script src="scenes.js"></script><script src="spot.js?v=2"></script></body></html>

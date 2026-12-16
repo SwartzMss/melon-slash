@@ -115,6 +115,7 @@ h2{margin:0;font-size:30px}
 </nav>
 <section id="cover" hidden><div class="panel" role="dialog" aria-modal="true"><h2></h2><section id="details"></section><button class="play" id="action"></button><button id="back">回到首页</button></div></section>
 </main>
+<script src="../sound.js"></script>
 <script>
 const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d'),bg=$('bg').getContext('2d')
 const ink='#12384c',tau=Math.PI*2,rand=(a,b)=>a+Math.random()*(b-a)
@@ -192,15 +193,21 @@ function audioIcon(){
  $('waves').setAttribute('d',enabled?'M17 8Q21 12 17 16M20 5Q26 12 20 19':'M17 9L23 15M17 15L23 9')
  $('sound').setAttribute('aria-pressed',enabled)
 }
-function tone(f,end,t,type='sine',volume=.12){
- if(!enabled||!window.AudioContext)return
- ac??=new AudioContext();if(ac.state==='suspended')ac.resume()
+function tone(cue,f,end,t,type='sine',volume=.12){
+ if(!enabled)return
+ if(typeof gardenAudio!=='undefined'){
+  if(cue)gardenAudio.cue(cue)
+  return
+ }
+ // The standalone HTML also works when downloaded without the shared script.
+ if(!window.AudioContext&&!window.webkitAudioContext)return
+ ac??=new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume().catch(()=>{})
  const osc=ac.createOscillator(),g=ac.createGain(),now=ac.currentTime
  osc.type=type;osc.frequency.value=f;osc.frequency.exponentialRampToValueAtTime(end,now+t)
  g.gain.value=volume;g.gain.exponentialRampToValueAtTime(.001,now+t)
  osc.connect(g).connect(ac.destination);osc.start();osc.stop(now+t)
 }
-$('sound').onclick=()=>{enabled=!enabled;audioIcon();tone(420,840,.16);try{localStorage.melonSound=enabled?'on':'off'}catch{}}
+$('sound').onclick=()=>{enabled=!enabled;audioIcon();if(!enabled&&typeof gardenAudio!=="undefined")gardenAudio.stop();tone('test',420,840,.16);try{localStorage.melonSound=enabled?'on':'off'}catch{}}
 function hud(){
  $('score').textContent=points
  $('lives').textContent='♥'.repeat(hp)+'♡'.repeat(3-hp)
@@ -221,15 +228,16 @@ function screen(home){
  finger=null;trail=[];items=[];bits=[];labels=[];shake=0;hud();draw()
 }
 function start(){
- mode='playing';points=elapsed=streak=peak=0;delay=.1;hp=3;lastCut=-5;screen(false);tone(340,890,.3)
+ mode='playing';points=elapsed=streak=peak=0;delay=.1;hp=3;lastCut=-5;screen(false);tone('pair',340,890,.3)
 }
 function home(){mode='home';hp=3;points=0;screen(true)}
 function pauseGame(){
  if(mode!=='playing')return
+ if(typeof gardenAudio!=='undefined')gardenAudio.stop()
  mode='paused';finger=null;trail=[]
  panel('休息一下',rule.name+'模式 · 得分 '+points+'　最高连击 '+peak,'继续游戏',resume)
 }
-function resume(){closePanel();mode='playing';previous=performance.now()}
+function resume(){closePanel();tone('pair',340,890,.3);mode='playing';previous=performance.now()}
 function over(){
  mode='over';finger=null
  const best=points>(ranks[0]?.score||0)
@@ -261,7 +269,7 @@ function spawn(){
  delay=(rand(1.02,1.41)-level*.48)*rule.interval
 }
 function lose(x,y,bomb){
- hp--;streak=0;shake=bomb?13:5;tone(bomb?150:270,40,.34,'triangle',.28)
+ hp--;streak=0;shake=bomb?13:5;tone('drop',bomb?150:270,40,.34,'triangle',.28)
  labels.push({x,y:Math.min(y,H-70*u),text:'-1 ♥',life:.85,color:'#ff7281'})
  hud();if(!hp)over()
 }
@@ -271,8 +279,8 @@ function hit(o,angle){
  else{
  streak=elapsed-lastCut<=.65?streak+1:1;lastCut=elapsed;peak=Math.max(peak,streak)
  const add=Math.min(50,5+streak*5);points+=add;hud()
- tone(330+Math.min(streak,10)*55,990+streak*32,.19,'triangle',.23)
- tone(190,50,.11)
+ tone('slice',330+Math.min(streak,10)*55,990+streak*32,.19,'triangle',.23)
+ tone(null,190,50,.11)
  labels.push({x:o.x,y:o.y-o.r*.6,text:'+'+add+(streak>1?'  ×'+streak:''),life:.77,color:streak>1?'#ffdf42':'white'})
  for(const sign of [-1,1]){
  bits.push({...o,half:true,a:angle+(sign<0?Math.PI:0),spin:sign*2.3,life:1.2,vx:o.vx*.4-Math.sin(angle)*sign*180*u,vy:-180*u+Math.cos(angle)*sign*150*u})

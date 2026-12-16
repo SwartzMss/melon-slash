@@ -1,4 +1,5 @@
 const $=id=>document.getElementById(id)
+gardenAudio.toggle($('sound'))
 const levels=[...$('levels').children]
 const back='<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#ffdb47" stroke="#193e49" stroke-width="5" stroke-linejoin="round" d="M50 6L64 34L95 39L73 61L78 92L50 77L22 92L27 61L5 39L36 34Z"/><path d="M39 47v5m22-5v5M44 59Q50 65 56 59" stroke="#193e49" stroke-linecap="round" stroke-width="5" fill="none"/></svg>'
 let level=0,total,first,locked,matches,flips,started,timer,delay,lastOrder=''
@@ -19,7 +20,7 @@ function stats(){
  clock()
 }
 function reset(index){
- clearInterval(timer);clearTimeout(delay)
+ gardenAudio.stop();clearInterval(timer);clearTimeout(delay)
  $('result').close()
  level=index;total=[2,6,8][index];matches=flips=0;started=first=null;locked=false
  levels.forEach((b,i)=>b.setAttribute('aria-pressed',i===level))
@@ -50,11 +51,12 @@ function turn(card){
  flips++;stats()
  card.classList.add('open')
  card.setAttribute('aria-label',card.dataset.label+'，'+card.dataset.animal)
- if(!first){first=card;$('message').textContent='再找一只一样的吧！';return}
+ if(!first){gardenAudio.cue('flip');first=card;$('message').textContent='再找一只一样的吧！';return}
  locked=true
  const pair=[first,card]
  first=null
  if(pair[0].dataset.animal!==card.dataset.animal){
+  gardenAudio.cue('miss')
   $('message').textContent='记住它们的位置，再试一次'
   delay=setTimeout(()=>{
    for(const b of pair){
@@ -66,6 +68,7 @@ function turn(card){
   return
  }
  matches++;stats()
+ gardenAudio.cue(matches===total?'win':'pair')
  $('message').textContent='配对成功！两只小'+card.dataset.animal
  for(const b of pair){
   b.classList.add('paired')

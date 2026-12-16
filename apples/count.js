@@ -1,17 +1,28 @@
 const $=id=>document.getElementById(id)
-const player=new Audio()
+const player=gardenAudio.media
+const lines=['点一点苹果，数一数。有几个呢？','一','二','三','四','五','六','七','八','九','十','再数一数，试试看。','选一选，有几个苹果？','答对啦！','真棒！从一到十，你都会数啦！','点亮每个苹果，再选数字吧。']
+let utterance=null,readingNumber=false
 let number=1,count=0,won=false,voice=true,queue=[],transition
 const layouts=[[1],[2],[1,2],[2,2],[2,3],[3,3],[2,3,2],[3,2,3],[3,3,3],[3,4,3]]
 function silence(){
- queue=[]
- player.pause()
- player.onended=null
+ queue=[];readingNumber=false
+ gardenAudio.stop()
+ if(utterance){utterance=null;window.speechSynthesis.cancel()}
 }
 function playNext(){
- if(!voice||!queue.length)return
- player.src='audio/'+queue.shift()+'.wav'
- player.onended=playNext
- player.play().catch(()=>{})
+ if(!voice||!queue.length||document.hidden)return
+ const id=queue.shift()
+ readingNumber=id>=1&&id<=10
+ gardenAudio.play('audio/'+id+'.wav?v=2',playNext,()=>{
+  // If recorded speech cannot play, try the device's Mandarin voice.
+  const retry=()=>gardenAudio.notice('语音未能播放，请点上方的听题按钮重试')
+  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){retry();return}
+  const line=new SpeechSynthesisUtterance(lines[id])
+  utterance=line;line.lang='zh-CN';line.rate=.85
+  line.onend=()=>{if(utterance===line){utterance=null;playNext()}}
+  line.onerror=()=>{if(utterance===line){utterance=null;retry()}}
+  window.speechSynthesis.speak(line)
+ })
 }
 function speak(...ids){
  silence()
@@ -22,7 +33,10 @@ function promptVoice(){
  else if(won)speak(number,13)
  else speak(count===number?12:0)
 }
-$('ask').onclick=promptVoice
+$('ask').onclick=()=>{
+ if(!voice){$('sound').click();return}
+ promptVoice()
+}
 $('sound').onclick=()=>{
  voice=!voice
  $('sound').setAttribute('aria-pressed',voice)
@@ -50,8 +64,9 @@ function tap(apple){
  label.textContent=count
  apple.append(label)
  $('hint').textContent=count===number?'数完啦，选一个数字吧！':'继续点没有数字的苹果'
- if(count===number)speak(count,12)
- else speak(count)
+ const words=count===number?[count,12]:[count]
+ if(voice&&count>1&&readingNumber&&(!player.paused||utterance))queue.push(...words)
+ else speak(...words)
 }
 function answer(value,button){
  if(won)return
