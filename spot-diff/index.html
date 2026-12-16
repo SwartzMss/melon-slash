@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大家来找茬 · 小小游乐园</title><link rel="icon" href="../apples/apple.svg">
+<link rel="stylesheet" href="../garden.css"><link rel="stylesheet" href="../play.css">
+<style>
+#pictures{width:min(96vw,1480px);margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:1.5vw}
+.picture{background:white;border:4px solid;border-radius:22px;box-shadow:0 5px;overflow:hidden;cursor:crosshair;touch-action:manipulation}
+svg{width:100%;height:auto;display:block}
+#progress{background:#fffce7;border-radius:40px;padding:7px 15px}
+#stage{font-size:clamp(16px,3.1vmin,26px)}
+.mark,.hint,.miss{pointer-events:none;fill:none;stroke-width:7;stroke-linejoin:round;stroke-linecap:round}
+.hint{stroke:white;stroke-dasharray:12 12;filter:drop-shadow(0 0 4px #15264c);animation:point 1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.mark{stroke:#fff;filter:drop-shadow(0 0 2px #163744)}
+.miss{stroke:#fa4444;filter:drop-shadow(0 0 3px white)}
+@keyframes point{50%{scale:1.16}}
+@media(max-aspect-ratio:1/1){#pictures{grid-template-columns:1fr;width:min(94vw,calc((100dvh - 220px)*.72));min-width:280px;gap:15px}.picture{border-width:3px;border-radius:16px}.tools{gap:8px;font-size:15px}#progress{padding:6px 9px}}
+@media(max-height:550px) and (orientation:landscape){#pictures{width:min(96vw,calc((100dvh - 155px)*2.86));min-width:470px}.tools{font-size:15px}#message{font-size:14px}}
+</style>
+<body><div class="sun"></div><div class="cloud"></div><div class="cloud right"></div>
+<header><a class="pill" href="../index.html">‹ 大厅</a><h1>大家来找茬</h1><button class="pill" id="pause">暂停</button></header>
+<div class="tools"><span id="stage"></span><span id="progress"></span><button class="pill yellow" id="hint">提示</button></div>
+<div id="pictures"><div class="picture"></div><div class="picture"></div></div>
+<p id="message" role="status"></p>
+<dialog id="panel" aria-labelledby="title"><h2 id="title"></h2><p id="summary"></p><button class="pill yellow" id="go"></button> <button class="pill" id="retry">重新挑战</button><br><a class="pill" href="../index.html">回到大厅</a></dialog>
+<script src="../friends.js"></script><script src="scenes.js"></script><script src="spot.js"></script></body></html>

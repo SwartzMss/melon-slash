@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>记忆翻翻乐 · 小小游乐园</title><link rel="icon" href="../apples/apple.svg">
+<link rel="stylesheet" href="../garden.css"><link rel="stylesheet" href="../play.css">
+<style>
+#levels{display:flex;background:var(--cream);border:3px solid;border-radius:30px;padding:3px;box-shadow:0 3px}
+#levels button{padding:7px clamp(18px,4vw,36px);border-radius:28px;font-size:17px}
+button[aria-pressed=true]{color:white;background:var(--ink)}
+#stats{display:flex;justify-content:space-around;width:min(94vw,480px);font-size:clamp(15px,2.6vmin,20px);font-variant-numeric:tabular-nums}
+#board{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:clamp(7px,1.5vmin,14px);width:min(92vw,calc((100dvh - 250px)*var(--ratio)),calc(160px * var(--cols)));min-width:240px;margin:auto 0;perspective:1200px}
+.card{position:relative;aspect-ratio:1;transform-style:preserve-3d;transition:transform .32s}
+.card.open{transform:rotateY(180deg)}
+.card span{position:absolute;inset:0;display:grid;place-items:center;border:clamp(2px,.45vmin,4px) solid;border-radius:20%;box-shadow:0 4px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.back{background:radial-gradient(#ffffff40 2px,transparent 2.5px) 0 0/18px 18px,#5081dc;box-shadow:0 4px var(--ink),inset 0 0 0 5px #92cfff!important}
+.front{transform:rotateY(180deg);background:var(--cream)}
+.card svg{width:81%;height:81%}
+.paired{cursor:default}
+.paired .front{background:#dffda4}
+.paired .front:after{content:"✓";position:absolute;right:-4%;top:-5%;border:2px solid;border-radius:50%;background:#ffdf48;width:25%;aspect-ratio:1;display:grid;place-items:center;font-size:clamp(12px,2.6vmin,23px)}
+@media(max-height:550px) and (orientation:landscape){body{display:grid;grid-template-columns:40% 60%;grid-template-rows:50px 1fr 1fr 1fr;gap:0;justify-items:center}header{grid-column:1/3}#board{grid-column:2;grid-row:2/5;width:min(55vw,calc((100dvh - 82px)*var(--ratio)));min-width:180px}#levels button{padding:7px 10px;font-size:14px}#stats{flex-direction:column;text-align:center;width:auto;line-height:1.6}#message{max-width:90%}}
+</style>
+<body><div class="sun"></div><div class="cloud"></div><div class="cloud right"></div>
+<header><a class="pill" href="../index.html">‹ 大厅</a><h1>记忆翻翻乐</h1><button class="pill yellow" id="reset">重新开始</button></header>
+<div id="levels" role="group" aria-label="难度"><button>简单</button><button>普通</button><button>困难</button></div>
+<div id="stats" class="pill"><span id="pairs"></span><span id="flips"></span><span id="time"></span></div>
+<div id="board"></div>
+<p id="message" role="status"></p>
+<dialog id="result" aria-label="通关成绩"><h2>全部配对啦！</h2><p></p><button class="pill yellow">再玩一次</button> <a class="pill" href="../index.html">回到大厅</a></dialog>
+<script src="../friends.js"></script><script src="memory.js"></script></body></html>

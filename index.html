@@ -17,8 +17,18 @@ small{display:block;font-size:16px;margin-top:4px;color:#416567}
 i{background:#ffda44;width:52px;height:52px;border-radius:50%;border:3px solid;display:grid;place-items:center;box-shadow:0 3px}
 i:before{content:"";border-left:17px solid;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:4px}
 @media(hover:hover){a:hover{transform:translateY(-7px) rotate(-1deg)}}
-@media(max-width:650px) and (orientation:portrait){main{width:min(85vw,380px)}section{grid-template-columns:1fr;gap:3.3vh}.art{height:23vh}footer{padding:8px 10px 5px}small{font-size:14px}i{width:44px;height:44px}h1{margin-bottom:4vh;font-size:10vw}body{padding:22px 0 34px}}
-@media(max-height:520px) and (orientation:landscape){.art{height:41vh}footer{padding:6px}body{padding:12px 0 24px}main{width:78vw}}
+body{padding:20px 0 30px}
+main{width:min(94vw,930px)}
+h1{margin:0 0 4vh;font-size:clamp(38px,7vmin,70px)}
+.art{height:clamp(130px,25vh,248px)}
+section{gap:clamp(16px,2.5vh,30px)}
+footer{padding:9px 12px 6px}
+b{font-size:clamp(19px,3.3vmin,30px)}
+i{width:43px;height:43px}
+#memoryArt{background:linear-gradient(#d8caff,#ac97ff)}
+#spotArt{background:linear-gradient(#aeffd6,#56d6b0)}
+@media(max-width:640px){main{width:94vw}a{padding:5px;border-radius:21px;border-width:3px;box-shadow:0 5px}section{gap:18px 10px}.art{height:min(24vh,42vw);border-radius:15px}footer{padding:9px 2px 6px;justify-content:center;text-align:center}small{font-size:clamp(11px,3.1vw,14px)}i{display:none}h1{margin-bottom:6vh}}
+@media(max-height:550px) and (orientation:landscape){.art{height:22vh;min-height:85px}footer{padding:4px}small,i{display:none}footer{justify-content:center}body{padding:10px 0 22px}main{width:78vw}}
 </style>
 <body><div class="sun"></div><div class="cloud"></div><div class="cloud right"></div><div class="flower"></div><div class="flower last"></div>
 <main><h1>小小<span>游乐园</span></h1><section>
@@ -58,4 +68,12 @@ i:before{content:"";border-left:17px solid;border-top:11px solid transparent;bor
 <path fill="white" d="M84 270Q141 275 331 202Q469 150 546 83Q486 162 322 222Q139 287 84 270"/>
 <path fill="white" d="M116 285Q236 267 328 229Q224 281 116 285"/>
 </svg><footer><div><b>瓜分一夏</b><small>划一划，切开大西瓜</small></div><i></i></footer></a>
-</section></main></body></html>
+<a href="memory/index.html"><svg id="memoryArt" class="art" viewBox="0 0 360 230" aria-hidden="true"></svg><footer><div><b>记忆翻翻乐</b><small>翻一翻，配对小动物</small></div><i></i></footer></a>
+<a href="spot-diff/index.html"><svg id="spotArt" class="art" viewBox="0 0 360 230" aria-hidden="true"></svg><footer><div><b>大家来找茬</b><small>看一看，哪里不一样</small></div><i></i></footer></a>
+</section></main>
+<script src="friends.js"></script>
+<script>
+const frame='<rect x="-10" y="-18" width="120" height="136" rx="16" fill="#fffdee" stroke="#193e49" stroke-width="5"/>'
+document.getElementById('memoryArt').innerHTML=['熊','兔'].map((name,i)=>'<g transform="translate('+(i?194:61)+' 64) rotate('+(i?12:-12)+' 50 50)">'+frame+portrait(name)+'</g>').join('')
+document.getElementById('spotArt').innerHTML='<g transform="translate(70 64) rotate(-10 50 50)">'+frame+portrait('蛙')+'</g><g transform="translate(169 40) scale(1.25)">'+portrait('蛙')+'</g><g stroke="#193e49" stroke-linecap="round"><path d="M278 142L322 194" stroke-width="28"/><path d="M278 142L322 194" stroke="#ffb638" stroke-width="16"/><circle cx="232" cy="101" r="68" fill="#ffffff30" stroke-width="15"/><circle cx="232" cy="101" r="68" fill="none" stroke="#fffde9" stroke-width="6"/><path d="M195 70Q202 57 224 54" fill="none" stroke="white" stroke-width="9"/></g>'
+</script></body></html>
